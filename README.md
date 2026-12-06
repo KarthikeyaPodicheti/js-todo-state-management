@@ -1,21 +1,44 @@
-# JavaScript To-Do State Management
+# To-Do List
 
-I built this client-side to-do list for Task 3 of my web development internship. I used it to practise DOM manipulation, event handling, state updates, and browser storage without using a framework.
+Task 3 of the internship: a client-side to-do list with no framework, built to
+practise DOM manipulation, event delegation and browser storage.
 
-## What I built
+## Features
 
-I can add a task, mark it complete, edit its text, and delete it. The app renders each task from the current task array, so the visible list always reflects the application state.
+- Add a task; blank and whitespace-only input is rejected
+- Mark a task complete
+- Edit a task's text in place; empty edits revert
+- Delete a single task
+- Filters for All, Active and Completed, with a live count of what is left
+- Tasks persist across reloads in `localStorage`
 
-I added All, Active, and Completed filters to make it easier to focus on a specific group of tasks. I also save the task array to `window.localStorage` after every change and load it when the page opens, so the tasks remain after a browser refresh.
+## How it works
 
-For the task list, I use delegated `change` and `click` listeners. This lets newly created task items work without attaching separate listeners to every button or checkbox.
+The task array is the only state. Nothing is read back out of the DOM.
 
-## Run the project
+```js
+var tasks = loadTasks();   // [{ id, text, completed }]
+```
 
-I open `index.html` in a modern browser. The project does not need a framework, installation, or server.
+Every mutation changes the array, calls `saveTasks()`, then `render()`. The
+render step rebuilds the list from whatever is in the array, so the DOM can
+never drift out of sync with the data.
+
+Event handling is delegated. There is one `change` listener and one `click`
+listener on the list container rather than a listener per row, which is what
+lets newly rendered tasks work without rebinding anything.
+
+Task ids come from `Date.now()`. That is fine for one user on one device; it
+would collide under sync.
 
 ## Files
 
-- `index.html` contains the accessible structure for the task list.
-- `style.css` contains the responsive layout and visual styles.
-- `script.js` contains the task state, rendering, filtering, storage, and event handling.
+| File | Contents |
+|---|---|
+| `index.html` | Form, filter buttons, empty list container |
+| `style.css` | Layout and states |
+| `script.js` | State, storage, rendering, event handling |
+
+## Running it
+
+Open `index.html`. No install, no server, no build.

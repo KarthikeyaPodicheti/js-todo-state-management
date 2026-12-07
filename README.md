@@ -3,6 +3,8 @@
 Task 3 of the internship: a client-side to-do list with no framework, built to
 practise DOM manipulation, event delegation and browser storage.
 
+**Live demo:** https://karthikeyapodicheti.github.io/js-todo-state-management/
+
 ## Features
 
 - Add a task; blank and whitespace-only input is rejected

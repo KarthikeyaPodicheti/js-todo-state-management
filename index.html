@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  index.html - To-do list shell.
+  The list itself is empty here; script.js builds every task row from the data
+  held in memory (and mirrored to localStorage).
+-->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,15 +23,19 @@
         </div>
       </div>
 
+      <!-- Add form. novalidate means script.js handles the empty-input check. -->
       <form id="todo-form" class="todo-form" novalidate>
         <label class="sr-only" for="todo-input">Add a task</label>
         <input id="todo-input" name="task" type="text" maxlength="160" autocomplete="off" placeholder="What needs to be done?" required />
         <button class="btn" type="submit">Add task</button>
       </form>
+      <!-- Live region for short status messages (added, deleted, errors). -->
       <p id="todo-message" class="todo-message" role="status" aria-live="polite"></p>
 
       <div class="todo-toolbar">
+        <!-- Remaining count is recomputed by render() after every change. -->
         <p id="todo-count" class="todo-count">0 tasks remaining</p>
+        <!-- Filter buttons act as a single-select group via aria-pressed. -->
         <div class="filters" role="group" aria-label="Filter tasks">
           <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
@@ -34,6 +43,7 @@
         </div>
       </div>
 
+      <!-- Task rows are injected here; the empty state below is toggled by render(). -->
       <ul id="todo-list" class="todo-list" aria-label="Tasks"></ul>
       <p id="todo-empty" class="todo-empty">No tasks here yet. Add your first task above.</p>
     </section>
